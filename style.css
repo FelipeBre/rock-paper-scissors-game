@@ -1,0 +1,292 @@
+:root {
+  /* Fundo e textos */
+  --bg-radial-start: hsl(214, 47%, 23%);
+  --bg-radial-end: hsl(237, 49%, 15%);
+  --text-light: #ffffff;
+  --text-dark: hsl(229, 25%, 31%);
+  --text-score: hsl(229, 64%, 46%);
+  --header-outline: hsl(217, 16%, 45%);
+
+  /* Cores das fichas + sombra 3D inferior */
+  --paper-gradient: linear-gradient(hsl(230, 89%, 65%), hsl(230, 89%, 62%));
+  --paper-shadow: hsl(230, 62%, 44%);
+
+  --scissors-gradient: linear-gradient(hsl(40, 84%, 53%), hsl(39, 89%, 49%));
+  --scissors-shadow: hsl(28, 76%, 44%);
+
+  --rock-gradient: linear-gradient(hsl(349, 70%, 56%), hsl(349, 71%, 52%));
+  --rock-shadow: hsl(347, 75%, 35%);
+
+  --inner-circle-bg: #e8e8e8;
+  --inner-circle-shadow: #babfd4;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Barlow Semi Condensed', sans-serif;
+  color: var(--text-light);
+  background: radial-gradient(circle at top, var(--bg-radial-start), var(--bg-radial-end));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1.5rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+/* --- Placar --- */
+.scoreboard {
+  width: 100%;
+  border: 3px solid var(--header-outline);
+  border-radius: 14px;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4rem;
+}
+
+.game-title {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(1.3rem, 3vw, 2.2rem);
+  line-height: 0.85;
+  letter-spacing: 1px;
+}
+
+.score-box {
+  background: var(--text-light);
+  border-radius: 8px;
+  padding: 0.75rem 2.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.score-label {
+  color: var(--text-score);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.score-value {
+  color: var(--text-dark);
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* --- Tabuleiro Triangular --- */
+.game-area {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+}
+
+.choices-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem clamp(2.5rem, 8vw, 5rem);
+  justify-items: center;
+  /* Se tiver o bg-triangle.svg nos ativos, adicione aqui como background-image */
+}
+
+/* Faz a 3ª ficha (Pedra) ocupar as duas colunas e ficar centralizada embaixo */
+.choices-board .rock {
+  grid-column: 1 / -1;
+}
+
+/* --- Botões / Fichas Circulares --- */
+.choice-btn {
+  width: clamp(130px, 24vw, 185px);
+  height: clamp(130px, 24vw, 185px);
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.choice-inner {
+  width: 76%;
+  height: 76%;
+  border-radius: 50%;
+  background: var(--inner-circle-bg);
+  box-shadow: inset 0 7px 0 var(--inner-circle-shadow);
+  display: grid;
+  place-items: center;
+  font-size: clamp(2.5rem, 5vw, 3.8rem);
+}
+
+/* Cores individuais */
+.paper {
+  background: var(--paper-gradient);
+  box-shadow: 0 8px 0 var(--paper-shadow);
+}
+
+.scissors {
+  background: var(--scissors-gradient);
+  box-shadow: 0 8px 0 var(--scissors-shadow);
+}
+
+.rock {
+  background: var(--rock-gradient);
+  box-shadow: 0 8px 0 var(--rock-shadow);
+}
+
+/* Estados interativos (Hover e Foco via teclado) */
+.choice-btn:hover {
+  transform: translateY(-6px) scale(1.03);
+}
+
+.choice-btn:active {
+  transform: translateY(3px);
+}
+
+.choice-btn:focus-visible,
+.rules-btn:focus-visible,
+.play-again-btn:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 6px;
+}
+
+/* --- Tela de Resultado --- */
+.result-board {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  text-align: center;
+}
+
+.pick-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.pick-title {
+  letter-spacing: 2px;
+  font-size: 1rem;
+}
+
+.result-text {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.play-again-btn {
+  background: var(--text-light);
+  color: var(--text-dark);
+  border: none;
+  border-radius: 8px;
+  padding: 0.9rem 3rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.play-again-btn:hover {
+  color: hsl(349, 71%, 52%);
+  transform: scale(1.03);
+}
+
+/* --- Botão RULES --- */
+.rules-btn {
+  align-self: flex-end;
+  background: transparent;
+  color: var(--text-light);
+  border: 2px solid var(--header-outline);
+  border-radius: 8px;
+  padding: 0.65rem 2.2rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.rules-btn:hover {
+  background: var(--text-light);
+  color: var(--text-dark);
+}
+
+/* --- Modal --- */
+.rules-modal {
+  margin: auto;
+  border: none;
+  border-radius: 12px;
+  padding: 2rem;
+  color: var(--text-dark);
+  max-width: 400px;
+  width: 90%;
+}
+
+.rules-modal::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.close-modal-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.4rem;
+  color: var(--header-outline);
+  cursor: pointer;
+}
+
+/* Utilitário para alternar telas via JS */
+.hidden {
+  display: none;
+}
+
+/* --- Responsividade Mobile --- */
+@media (max-width: 650px) {
+  .rules-btn {
+    align-self: center;
+    margin-top: 2rem;
+  }
+
+  .result-board {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .result-banner {
+    order: 3;
+    width: 100%;
+    margin-top: 1.5rem;
+  }
+}

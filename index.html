@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedra, Papel e Tesoura</title>
+  <!-- Fonte Barlow Semi Condensed (padrão do desafio) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Cabeçalho com título e placar -->
+    <header class="scoreboard">
+      <h1 class="game-title">
+        <span>ROCK</span>
+        <span>PAPER</span>
+        <span>SCISSORS</span>
+      </h1>
+
+      <div class="score-box">
+        <span class="score-label">SCORE</span>
+        <span class="score-value" id="score">0</span>
+      </div>
+    </header>
+
+    <!-- Área principal do jogo -->
+    <main class="game-area">
+      <!-- Tela 1: Escolha da jogada -->
+      <section class="choices-board" id="choices-board" aria-label="Escolha sua jogada">
+        <button class="choice-btn paper" data-choice="paper" aria-label="Papel">
+          <span class="choice-inner">
+            <!-- Substitua pelo <img src="./images/icon-paper.svg" alt=""> dos ativos -->
+            ✋
+          </span>
+        </button>
+
+        <button class="choice-btn scissors" data-choice="scissors" aria-label="Tesoura">
+          <span class="choice-inner">
+            ✌️
+          </span>
+        </button>
+
+        <button class="choice-btn rock" data-choice="rock" aria-label="Pedra">
+          <span class="choice-inner">
+            ✊
+          </span>
+        </button>
+      </section>
+
+      <!-- Tela 2: Resultado da rodada (começa oculta) -->
+      <section class="result-board hidden" id="result-board" aria-live="polite">
+        <div class="pick-slot">
+          <p class="pick-title">YOU PICKED</p>
+          <div id="user-pick-slot"></div>
+        </div>
+
+        <div class="result-banner">
+          <p class="result-text" id="result-text">YOU WIN</p>
+          <button class="play-again-btn" id="play-again-btn">PLAY AGAIN</button>
+        </div>
+
+        <div class="pick-slot">
+          <p class="pick-title">THE HOUSE PICKED</p>
+          <div id="house-pick-slot"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Botão de regras -->
+  <button class="rules-btn" id="rules-btn">RULES</button>
+
+  <!-- Modal nativo do HTML5 para as regras -->
+  <dialog class="rules-modal" id="rules-modal">
+    <div class="modal-header">
+      <h2>RULES</h2>
+      <button class="close-modal-btn" id="close-modal-btn" aria-label="Fechar regras">✕</button>
+    </div>
+    <div class="modal-body">
+      <!-- Aqui entra a imagem das regras fornecida nos ativos -->
+      <p>Pedra vence Tesoura • Tesoura vence Papel • Papel vence Pedra</p>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
